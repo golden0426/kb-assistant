@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+{% block title %}历史记录{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 col-md-offset-2">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-history"></i> 历史问答记录</h3>
+            </div>
+            <div class="panel-body">
+                {% if records %}
+                    {% for r in records %}
+                        <div class="panel panel-info" style="margin-bottom: 10px;">
+                            <div class="panel-heading">
+                                <i class="fa fa-question-circle"></i> {{ r.question }}
+                                <span class="pull-right text-muted">{{ r.create_time|date:"Y-m-d H:i" }}</span>
+                            </div>
+                            <div class="panel-body" style="white-space: pre-wrap;">{{ r.answer }}</div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-center text-muted" style="padding: 40px;">暂无历史记录</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

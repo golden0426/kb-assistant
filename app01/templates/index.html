@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block title %}首页 - 智能客服问答系统{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8 col-md-offset-2 text-center" style="margin-top: 60px;">
+        <h1 style="font-size: 36px; color: #2c3e50; margin-bottom: 20px;">
+            <i class="fa fa-robot text-primary"></i> 智能客服问答系统
+        </h1>
+        <p style="font-size: 18px; color: #7f8c8d; margin-bottom: 40px;">
+            基于 RAG 检索增强生成技术，精准回答客服相关问题
+        </p>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h2 style="color: #3498db;"><i class="fa fa-book"></i></h2>
+                        <h3>{{ doc_count }}</h3>
+                        <p class="text-muted">知识库文档</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h2 style="color: #27ae60;"><i class="fa fa-database"></i></h2>
+                        <h3>{{ vector_count }}</h3>
+                        <p class="text-muted">向量片段</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h2 style="color: #e67e22;"><i class="fa fa-comments"></i></h2>
+                        <h3>RAG</h3>
+                        <p class="text-muted">检索增强生成</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="/chat/" class="btn btn-primary btn-lg" style="margin-top: 30px;">
+            <i class="fa fa-question-circle"></i> 开始提问
+        </a>
+    </div>
+</div>
+{% endblock %}

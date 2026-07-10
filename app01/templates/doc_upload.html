@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% block title %}上传文档{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6 col-md-offset-3">
+        <div class="panel panel-success">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-upload"></i> 上传知识库文档</h3>
+            </div>
+            <div class="panel-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label><i class="fa fa-tag"></i> 文档标题</label>
+                        <input type="text" name="title" class="form-control" placeholder="请输入文档标题" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa fa-file-text"></i> 选择文件（仅支持 UTF-8 编码的 txt 文件）</label>
+                        <input type="file" name="file" class="form-control" accept=".txt" required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block"><i class="fa fa-upload"></i> 上传并向量化</button>
+                </form>
+                <hr>
+                <p class="text-muted"><i class="fa fa-info-circle"></i> 上传后系统会自动切分文档并向量化写入 Milvus 数据库</p>
+                <a href="/docs/" class="btn btn-default btn-block">返回列表</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
